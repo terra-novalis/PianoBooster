@@ -6,16 +6,18 @@
     <message>
        <source>&lt;body bgcolor=#FFFFC0&gt;
 &lt;p&gt;
-&lt;b&gt;Left Hand Down And Up&lt;/b&gt; is mirror version of Up And Down but played using your &lt;b&gt;left hand&lt;/b&gt;.
-These are the top five notes of the scale of C major again try to use all your fingers.
+The &lt;b&gt;Chord of C Major&lt;/b&gt; piece, introduces you to the chord of &lt;b&gt;C Major&lt;/b&gt;
+which has three notes &lt;b&gt;Middle C&lt;/b&gt;, &lt;b&gt;E&lt;/b&gt; and &lt;b&gt;G&lt;/b&gt;.
 &lt;/p&gt;
 &lt;p&gt;
-Use your &lt;b&gt;thumb&lt;/b&gt; for &lt;b&gt;C&lt;/b&gt;, your &lt;b&gt;index finger&lt;/b&gt; for &lt;b&gt;D&lt;/b&gt;, . . . ,
-all the way down to your &lt;b&gt;little finger&lt;/b&gt; for &lt;b&gt;G&lt;/b&gt;.
+Use your &lt;b&gt;thumb&lt;/b&gt; for &lt;b&gt;C&lt;/b&gt;, your &lt;b&gt;middle finger&lt;/b&gt; for &lt;b&gt;E&lt;/b&gt;
+and your &lt;b&gt;little finger&lt;/b&gt; for &lt;b&gt;G&lt;/b&gt;.
+
 
 
 &lt;p&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Hint:&lt;/b&gt; &lt;i&gt;
-Make sure you use &lt;b&gt;every finger&lt;/b&gt; on your &lt;b&gt;left hand&lt;/b&gt; when playing this piece.
+If you don't know the names of the notes on the score then turn on &lt;b&gt;Show Note Names&lt;/b&gt;
+from the PianoBooster &lt;b&gt;Setup/Preferences&lt;/b&gt; menu.
 &lt;/i&gt;&lt;/font&gt;&lt;/p&gt;
 
 &lt;/body&gt;
@@ -42,18 +44,15 @@ Try to remember where &lt;b&gt;Middle C&lt;/b&gt; is on the piano -- this is the
     </message>
     <message>
        <source>&lt;body bgcolor=#FFFFC0&gt;
-&lt;p&gt; Now we are ready to play our first tune, this is a simplified version of &lt;b&gt;Clair De La Lune&lt;/b&gt;
-that uses just three notes &lt;b&gt;C D&lt;/b&gt; and &lt;b&gt;E&lt;/b&gt; from your right hand.
-First find &lt;b&gt;middle C&lt;/b&gt; and always use your &lt;b&gt;thumb&lt;/b&gt; for this note,
-then for &lt;b&gt;D&lt;/b&gt; use your &lt;b&gt;first finger&lt;/b&gt; and for &lt;b&gt;E&lt;/b&gt; use &lt;b&gt;middle finger&lt;/b&gt;.
-
-
-&lt;p&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Hint:&lt;/b&gt; &lt;i&gt;
-Remember the fingering:
-Use your &lt;b&gt;thumb&lt;/b&gt; for &lt;b&gt;middle C&lt;/b&gt;, your &lt;b&gt;first finger&lt;/b&gt; for &lt;b&gt;D&lt;/b&gt;
-and &lt;b&gt;middle finger&lt;/b&gt; for &lt;b&gt;E&lt;/b&gt;.
-
-&lt;/i&gt;&lt;/font&gt;&lt;/p&gt;
+&lt;p&gt;
+Now we are going to play using your &lt;b&gt;left hand&lt;/b&gt; the &lt;b&gt;F major chord&lt;/b&gt;.
+The three notes of a chord are called a triad and this chord has the same shape as the C major chord
+we played earlier but played on a different part of the piano.
+&lt;/p&gt;
+&lt;p&gt;
+&lt;p&gt;
+Use your &lt;b&gt;little finger&lt;/b&gt; or the left hand for &lt;b&gt;F&lt;/b&gt;, your &lt;b&gt;middle finger&lt;/b&gt; for &lt;b&gt;A&lt;/b&gt;
+and your &lt;b&gt;thumb&lt;/b&gt; for &lt;b&gt;C&lt;/b&gt;.
 
 &lt;/body&gt;
 </source>
@@ -82,34 +81,16 @@ If you don't know the notes on the piano then
     <message>
        <source>&lt;body bgcolor=#FFFFC0&gt;
 &lt;p&gt;
-Now we are going to play using your &lt;b&gt;left hand&lt;/b&gt; the &lt;b&gt;F major chord&lt;/b&gt;.
-The three notes of a chord are called a triad and this chord has the same shape as the C major chord
-we played earlier but played on a different part of the piano.
+&lt;b&gt;Left Hand Down And Up&lt;/b&gt; is mirror version of Up And Down but played using your &lt;b&gt;left hand&lt;/b&gt;.
+These are the top five notes of the scale of C major again try to use all your fingers.
 &lt;/p&gt;
 &lt;p&gt;
-&lt;p&gt;
-Use your &lt;b&gt;little finger&lt;/b&gt; or the left hand for &lt;b&gt;F&lt;/b&gt;, your &lt;b&gt;middle finger&lt;/b&gt; for &lt;b&gt;A&lt;/b&gt;
-and your &lt;b&gt;thumb&lt;/b&gt; for &lt;b&gt;C&lt;/b&gt;.
-
-&lt;/body&gt;
-</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-       <source>&lt;body bgcolor=#FFFFC0&gt;
-&lt;p&gt;
-The &lt;b&gt;Chord of C Major&lt;/b&gt; piece, introduces you to the chord of &lt;b&gt;C Major&lt;/b&gt;
-which has three notes &lt;b&gt;Middle C&lt;/b&gt;, &lt;b&gt;E&lt;/b&gt; and &lt;b&gt;G&lt;/b&gt;.
-&lt;/p&gt;
-&lt;p&gt;
-Use your &lt;b&gt;thumb&lt;/b&gt; for &lt;b&gt;C&lt;/b&gt;, your &lt;b&gt;middle finger&lt;/b&gt; for &lt;b&gt;E&lt;/b&gt;
-and your &lt;b&gt;little finger&lt;/b&gt; for &lt;b&gt;G&lt;/b&gt;.
-
+Use your &lt;b&gt;thumb&lt;/b&gt; for &lt;b&gt;C&lt;/b&gt;, your &lt;b&gt;index finger&lt;/b&gt; for &lt;b&gt;D&lt;/b&gt;, . . . ,
+all the way down to your &lt;b&gt;little finger&lt;/b&gt; for &lt;b&gt;G&lt;/b&gt;.
 
 
 &lt;p&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Hint:&lt;/b&gt; &lt;i&gt;
-If you don't know the names of the notes on the score then turn on &lt;b&gt;Show Note Names&lt;/b&gt;
-from the PianoBooster &lt;b&gt;Setup/Preferences&lt;/b&gt; menu.
+Make sure you use &lt;b&gt;every finger&lt;/b&gt; on your &lt;b&gt;left hand&lt;/b&gt; when playing this piece.
 &lt;/i&gt;&lt;/font&gt;&lt;/p&gt;
 
 &lt;/body&gt;
@@ -118,17 +99,19 @@ from the PianoBooster &lt;b&gt;Setup/Preferences&lt;/b&gt; menu.
     </message>
     <message>
        <source>&lt;body bgcolor=#FFFFC0&gt;
-&lt;p&gt;
-&lt;b&gt;Amazing Grace&lt;/b&gt;
+&lt;p&gt; Now we are ready to play our first tune, this is a simplified version of &lt;b&gt;Clair De La Lune&lt;/b&gt;
+that uses just three notes &lt;b&gt;C D&lt;/b&gt; and &lt;b&gt;E&lt;/b&gt; from your right hand.
+First find &lt;b&gt;middle C&lt;/b&gt; and always use your &lt;b&gt;thumb&lt;/b&gt; for this note,
+then for &lt;b&gt;D&lt;/b&gt; use your &lt;b&gt;first finger&lt;/b&gt; and for &lt;b&gt;E&lt;/b&gt; use &lt;b&gt;middle finger&lt;/b&gt;.
 
-introduces the key of &lt;b&gt;F major&lt;/b&gt; which has a &lt;b&gt;single Flat - Bb&lt;/b&gt;.
-Again the flat symbol is not normally shown on the score when playing Bb.
-Practice both hands separately at first and then when ready reduce the speed to 70% when trying both hands for the first time.
-&lt;/p&gt;
 
 &lt;p&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Hint:&lt;/b&gt; &lt;i&gt;
-Reduce the speed to 70% when trying both hands for the first time.
+Remember the fingering:
+Use your &lt;b&gt;thumb&lt;/b&gt; for &lt;b&gt;middle C&lt;/b&gt;, your &lt;b&gt;first finger&lt;/b&gt; for &lt;b&gt;D&lt;/b&gt;
+and &lt;b&gt;middle finger&lt;/b&gt; for &lt;b&gt;E&lt;/b&gt;.
+
 &lt;/i&gt;&lt;/font&gt;&lt;/p&gt;
+
 &lt;/body&gt;
 </source>
         <translation type="unfinished"></translation>
@@ -139,46 +122,11 @@ Reduce the speed to 70% when trying both hands for the first time.
 This is a simplified version of &lt;b&gt;Clair De La Lune&lt;/b&gt;
 that uses only the three notes &lt;b&gt;C D&lt;/b&gt; and &lt;b&gt;E&lt;/b&gt; from your right hand.
 First find &lt;b&gt;middle C&lt;/b&gt; and always use your &lt;b&gt;thumb&lt;/b&gt; for this note,
-then for &lt;b&gt;D&lt;/b&gt; use your &lt;b&gt;first finger&lt;/b&gt; and for &lt;b&gt;E&lt;/b&gt; use &lt;b&gt;middle finger&lt;/b&gt;.
+then for &lt;b&gt;D&lt;/b&gt; use your &lt;b&gt;first finger&lt;/b&gt; and for &lt;b&gt;E&lt;/b&gt; and &lt;b&gt;middle finger&lt;/b&gt;.
 &lt;/p&gt;
 
 &lt;p&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Hint:&lt;/b&gt; &lt;i&gt;
 If you are a complete beginner try the pieces from the &lt;b&gt;Beginner Course&lt;/b&gt; first.
-&lt;/i&gt;&lt;/font&gt;&lt;/p&gt;
-
-&lt;/body&gt;
-</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-       <source>&lt;body bgcolor=#FFFFC0&gt;
-&lt;p&gt;
-For &lt;b&gt;Frere Jacques&lt;/b&gt; introduces the use of playing both hands together with a very simple left hand part.
-First practice the &lt;b&gt;left hand&lt;/b&gt; and &lt;b&gt;right hand&lt;/b&gt; parts separately.
-Then when ready reduce the &lt;b&gt;speed to 70%&lt;/b&gt; and try &lt;b&gt;both hands&lt;/b&gt; together.
-Again start with &lt;b&gt;both thumbs&lt;/b&gt; on &lt;b&gt;Middle C&lt;/b&gt;.
-
-&lt;/p&gt;
-
-&lt;p&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Hint:&lt;/b&gt; &lt;i&gt;
-Practice the &lt;b&gt;left hand&lt;/b&gt; and &lt;b&gt;right hand&lt;/b&gt; parts separately.
-&lt;/i&gt;&lt;/font&gt;&lt;/p&gt;
-&lt;/body&gt;
-</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-       <source>&lt;body bgcolor=#FFFFC0&gt;
-&lt;p&gt;  &lt;b&gt;Lavender's Blue&lt;/b&gt; is a simple tune in the right hand only that uses
-the first six notes of the scale of C Major.
-For the lowest five notes  &lt;b&gt;C D E F &lt;/b&gt; and &lt;b&gt;G&lt;/b&gt; use
- all the fingers or your right hand -- one for each note.
- (With your &lt;b&gt;thumb&lt;/b&gt; on &lt;b&gt;C&lt;/b&gt; and your &lt;b&gt;little finger&lt;/b&gt; on &lt;b&gt;G&lt;/b&gt;).
- Then for &lt;b&gt;A&lt;/b&gt; just stretch your &lt;b&gt;little finger&lt;/b&gt; to reach that note.
-
-
-&lt;p&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Hint:&lt;/b&gt; &lt;i&gt;
-To help find the notes ensure &quot;Show Note Names&quot; are turned on from &quot;Setup Preferences&quot; menu.
 &lt;/i&gt;&lt;/font&gt;&lt;/p&gt;
 
 &lt;/body&gt;
@@ -233,6 +181,58 @@ and for the &lt;b&gt;base clef&lt;/b&gt; your &lt;b&gt;left hand&lt;/b&gt;.
 
 Make sure you always keep using the correct finger for each note.
 
+&lt;/i&gt;&lt;/font&gt;&lt;/p&gt;
+&lt;/body&gt;
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+       <source>&lt;body bgcolor=#FFFFC0&gt;
+&lt;p&gt;  &lt;b&gt;Lavender's Blue&lt;/b&gt; is a simple tune in the right hand only that uses
+the first six notes of the scale of C Major.
+For the lowest five notes  &lt;b&gt;C D E F &lt;/b&gt; and &lt;b&gt;G&lt;/b&gt; use
+ all the fingers or your right hand -- one for each note.
+ (With your &lt;b&gt;thumb&lt;/b&gt; on &lt;b&gt;C&lt;/b&gt; and your &lt;b&gt;little finger&lt;/b&gt; on &lt;b&gt;G&lt;/b&gt;).
+ Then for &lt;b&gt;A&lt;/b&gt; just stretch your &lt;b&gt;little finger&lt;/b&gt; to reach that note.
+
+
+&lt;p&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Hint:&lt;/b&gt; &lt;i&gt;
+To help find the notes ensure &quot;Show Note Names&quot; are turned on from &quot;Setup Preferences&quot; menu.
+&lt;/i&gt;&lt;/font&gt;&lt;/p&gt;
+
+&lt;/body&gt;
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+       <source>&lt;body bgcolor=#FFFFC0&gt;
+&lt;p&gt;
+&lt;b&gt;Amazing Grace&lt;/b&gt;
+
+introduces the key of &lt;b&gt;F major&lt;/b&gt; which has a &lt;b&gt;single Flat - Bb&lt;/b&gt;.
+Again the flat symbol is not normally shown on the score when playing Bb.
+Practice both hands separately at first and then when ready reduce the speed to 70% when trying both hands for the first time.
+&lt;/p&gt;
+
+&lt;p&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Hint:&lt;/b&gt; &lt;i&gt;
+Reduce the speed to 70% when trying both hands for the first time.
+&lt;/i&gt;&lt;/font&gt;&lt;/p&gt;
+&lt;/body&gt;
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+       <source>&lt;body bgcolor=#FFFFC0&gt;
+&lt;p&gt;
+For &lt;b&gt;Frere Jacques&lt;/b&gt; introduces the use of playing both hands together with a very simple left hand part.
+First practice the &lt;b&gt;left hand&lt;/b&gt; and &lt;b&gt;right hand&lt;/b&gt; parts separately.
+Then when ready reduce the &lt;b&gt;speed to 70%&lt;/b&gt; and try &lt;b&gt;both hands&lt;/b&gt; together.
+Again start with &lt;b&gt;both thumbs&lt;/b&gt; on &lt;b&gt;Middle C&lt;/b&gt;.
+
+&lt;/p&gt;
+
+&lt;p&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Hint:&lt;/b&gt; &lt;i&gt;
+Practice the &lt;b&gt;left hand&lt;/b&gt; and &lt;b&gt;right hand&lt;/b&gt; parts separately.
 &lt;/i&gt;&lt;/font&gt;&lt;/p&gt;
 &lt;/body&gt;
 </source>
