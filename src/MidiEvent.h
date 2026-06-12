@@ -31,56 +31,61 @@
 #include <string>
 #include "Util.h"
 
-#define MIDI_NOTE_OFF               0x80    /* MIDI voice messages */
-#define MIDI_NOTE_ON                0x90
-#define MIDI_NOTE_PRESSURE          0xA0   //POLY_AFTERTOUCH: 3 bytes
-#define MIDI_CONTROL_CHANGE         0xB0
-#define MIDI_PROGRAM_CHANGE         0xC0
-#define MIDI_CHANNEL_PRESSURE       0xD0    //AFTERTOUCH: 2 bytes
-#define MIDI_PITCH_BEND             0xE0
-#define MIDI_SYSTEM_EVENT           0xF0
-#define MIDI_SUSTAIN                0x40
-#define MIDI_MAIN_VOLUME            0x07
-#define MIDI_RESET_ALL_CONTROLLERS  121
-#define MIDI_ALL_SOUND_OFF          120
-#define MIDI_ALL_NOTES_OFF          123 //0x7B  channel mode message
+// MIDI voice message types and PianoBooster internal pseudo-event codes
+// (values stored in CMidiEvent::m_type)
+enum midiEventType_t : int {
+    MIDI_NOTE_OFF              = 0x80,  // MIDI voice messages
+    MIDI_NOTE_ON               = 0x90,
+    MIDI_NOTE_PRESSURE         = 0xA0,  // POLY_AFTERTOUCH: 3 bytes
+    MIDI_CONTROL_CHANGE        = 0xB0,
+    MIDI_PROGRAM_CHANGE        = 0xC0,
+    MIDI_CHANNEL_PRESSURE      = 0xD0,  // AFTERTOUCH: 2 bytes
+    MIDI_PITCH_BEND            = 0xE0,
+    MIDI_SYSTEM_EVENT          = 0xF0,
+    // PianoBooster internal pseudo-events
+    MIDI_NONE                  = 0x0ff0,
+    MIDI_ERROR                 = 0x0ff1,
+    MIDI_PB_EOF                = 0x0ff2,
+    MIDI_PB_chordSeparator     = 0x0ff3,  // all note-ons between these form one chord
+    MIDI_PB_tempo              = 0x0ff4,
+    MIDI_PB_timeSignature      = 0x0ff5,
+    MIDI_PB_keySignature       = 0x0ff6,
+    MIDI_PB_collateRawMidiData = 0x0ff7,
+    MIDI_PB_outputRawMidiData  = 0x0ff8,  // raw data for a SYSTEM_EVENT
+};
 
-// now define some of our own events
-#define MIDI_NONE                   0x0ff0
-#define MIDI_ERROR                  0x0ff1
-#define MIDI_PB_EOF                 0x0ff2
-#define MIDI_PB_chordSeparator      0x0ff3  // All the notes (note on) between these counts as one chord
-#define MIDI_PB_tempo               0x0ff4
-#define MIDI_PB_timeSignature       0x0ff5
-#define MIDI_PB_keySignature        0x0ff6
-#define MIDI_PB_collateRawMidiData  0x0ff7
-#define MIDI_PB_outputRawMidiData   0x0ff8  // Raw data is used for used for a SYSTEM_EVENT
+// MIDI CC controller numbers (used as data1 in MIDI_CONTROL_CHANGE events)
+enum midiControlChange_t : int {
+    MIDI_MAIN_VOLUME            = 0x07,
+    MIDI_SUSTAIN                = 0x40,
+    MIDI_ALL_SOUND_OFF          = 120,
+    MIDI_RESET_ALL_CONTROLLERS  = 121,
+    MIDI_ALL_NOTES_OFF          = 123,  // 0x7B channel mode message
+};
 
-/*===================================*/
-/*                                   */
-/* Standard MIDI file events         */
-/*                                   */
-/*===================================*/
-#define MIDI_SYSEXEVENT         0xF0
-#define METAEVENT               0xFF
-#define METASEQN                0
-#define METATEXT                1
-#define METACOPYR               2
-#define METATNAME               3
-#define METAINAME               4
-#define METALYRIC               5
-#define METAMARKER              6
-#define METACUEPT               7
-#define METACHANPFX             0x20
-#define METAEOT                 0x2F
-#define METATEMPO               0x51
-#define METASMPTEOFF            0x54
-#define METATIMESIG             0x58
-#define METAKEYSIG              0x59
-#define METASEQEVENT            0x7F
+// SMF meta-event byte codes (used during MIDI file parsing in MidiTrack.cpp)
+enum midiMetaType_t : int {
+    MIDI_SYSEXEVENT  = 0xF0,  // same wire byte as MIDI_SYSTEM_EVENT; named separately for parsing context
+    METAEVENT        = 0xFF,
+    METASEQN         = 0,
+    METATEXT         = 1,
+    METACOPYR        = 2,
+    METATNAME        = 3,
+    METAINAME        = 4,
+    METALYRIC        = 5,
+    METAMARKER       = 6,
+    METACUEPT        = 7,
+    METACHANPFX      = 0x20,
+    METAEOT          = 0x2F,
+    METATEMPO        = 0x51,
+    METASMPTEOFF     = 0x54,
+    METATIMESIG      = 0x58,
+    METAKEYSIG       = 0x59,
+    METASEQEVENT     = 0x7F,
+};
 
-#define GM_PIANO_PATCH        0 // The default grand piano sound
-#define isPianoOrOrganPatch(p)   (((p) >= 0 && (p) <=7) || ((p) >= 16 && (p) <= 23 ))
+static constexpr int GM_PIANO_PATCH = 0;  // default grand piano sound
+inline constexpr bool isPianoOrOrganPatch(int p) { return (p >= 0 && p <= 7) || (p >= 16 && p <= 23); }
 
 /*!
  * @brief   xxxxx.
