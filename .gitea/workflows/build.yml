@@ -13,7 +13,7 @@ jobs:
     container: archlinux:base-devel
     steps:
       - name: Install dependencies
-        run: pacman -Syu --noconfirm git cmake qt6-base qt6-tools ftgl rtmidi fluidsynth soundfont-fluid catch2
+        run: pacman -Syu --noconfirm git cmake qt6-base qt6-5compat qt6-tools ftgl rtmidi fluidsynth soundfont-fluid catch2
       - name: Checkout
         run: |
           git init .
