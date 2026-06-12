@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __MIDI_DEVICE_BASE_H__
-#define __MIDI_DEVICE_BASE_H__
+#pragma once
 #include <QObject>
 #include <QStringList>
 #include <qsettings.h>
@@ -71,5 +70,3 @@ protected:
 private:
 
 };
-
-#endif //__MIDI_DEVICE_H__

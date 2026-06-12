@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __GUISIDEPANEL_H__
-#define __GUISIDEPANEL_H__
+#pragma once
 
 #include <QtWidgets>
 
@@ -188,5 +187,3 @@ private:
     CSettings* m_settings;
     QWidget *m_parent;
 };
-
-#endif //__GUISIDEPANEL_H__

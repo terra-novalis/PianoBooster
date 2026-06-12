@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __MIDI_DEVICE_FLUIDSYNTH_H__
-#define __MIDI_DEVICE_FLUIDSYNTH_H__
+#pragma once
 
 #include "MidiDeviceBase.h"
 
@@ -77,5 +76,3 @@ private:
     int m_soundFontId;
     bool m_validConnection;
 };
-
-#endif //__MIDI_DEVICE_FLUIDSYNTH_H__

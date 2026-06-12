@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __QUEUE_H__
-#define __QUEUE_H__
+#pragma once
 
 #include <assert.h>
 
@@ -121,5 +120,3 @@ private:
     // this should be atomic operation when two different threads are at each end of the queue
     volatile int m_count;
 };
-
-#endif //__QUEUE_H__

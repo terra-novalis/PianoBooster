@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __UTIL_H__
-#define __UTIL_H__
+#pragma once
 
 #include <cassert>
 #include <string>
@@ -35,8 +34,6 @@
 
 #include <QString>
 #include <QApplication>
-
-using namespace std;
 
 #define MAX_MIDI_CHANNELS       16      // There are always at most 16 midi channels
 #define MIDDLE_C                60
@@ -96,5 +93,3 @@ class Util {
 public:
     static QString dataDir();
 };
-
-#endif //__UTIL_H__

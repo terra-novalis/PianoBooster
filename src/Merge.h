@@ -26,8 +26,7 @@
 */
 /////////////////////////////////////////////////////////////////////////////
 
-#ifndef __MERGE_H__
-#define __MERGE_H__
+#pragma once
 
 #include <QVector>
 #include "MidiEvent.h"
@@ -53,6 +52,3 @@ protected:
 private:
     QVector<CMidiEvent> m_mergeEvents;
 };
-
-#endif // __MERGE_H__
-

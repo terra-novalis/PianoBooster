@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __CFG_H__
-#define __CFG_H__
+#pragma once
 
 #define OPTION_BENCHMARK_TEST     0
 #if OPTION_BENCHMARK_TEST
@@ -149,5 +148,3 @@ private:
     static const int m_playZoneEarly;
     static const int m_playZoneLate;
 };
-
-#endif //__CFG_H__

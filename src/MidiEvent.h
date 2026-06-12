@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __MIDI_EVENT_H__
-#define __MIDI_EVENT_H__
+#pragma once
 
 #include <string>
 #include "Util.h"
@@ -340,5 +339,3 @@ private:
     int m_duration;
     int m_track;
 };
-
-#endif //__MIDI_EVENT_H__

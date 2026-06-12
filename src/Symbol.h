@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef _SYMBOL_H_
-#define _SYMBOL_H_
+#pragma once
 
 #include "Util.h"
 #include "Cfg.h"
@@ -182,5 +181,3 @@ private:
     int m_index;  // the number of the note per hand starting from the bottom.
     int m_total;  // the number of the notes per hand;
 };
-
-#endif // _SYMBOL_H_

@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __RATING_H__
-#define __RATING_H__
+#pragma once
 
 #include "Util.h"
 #include "Cfg.h"
@@ -73,5 +72,3 @@ private:
     CColor m_currentColor;
     bool m_goodAccuracyFlag;
 };
-
-#endif //__RATING_H__

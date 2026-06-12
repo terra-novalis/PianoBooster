@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __STAVE_POS_H__
-#define __STAVE_POS_H__
+#pragma once
 
 #include "Util.h"
 #include "Chord.h"
@@ -154,5 +153,3 @@ private:
     static float m_staveCentralOffset;
     static float m_staveCenterY;
 };
-
-#endif //__STAVE_POS_H__

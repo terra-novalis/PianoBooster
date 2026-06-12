@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __GUILEYBOARDSETUPDIALOG_H__
-#define __GUILEYBOARDSETUPDIALOG_H__
+#pragma once
 
 #include <QtWidgets>
 
@@ -89,5 +88,3 @@ private:
     CSettings* m_settings;
     CSong* m_song;
 };
-
-#endif //__GUILEYBOARDSETUPDIALOG_H__

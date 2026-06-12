@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __GUILOOPINGPOPUP_H__
-#define __GUILOOPINGPOPUP_H__
+#pragma once
 
 #include <QtWidgets>
 
@@ -53,5 +52,3 @@ private:
     void updateInfo();
     CSong* m_song;
 };
-
-#endif //__GUILOOPINGPOPUP_H__

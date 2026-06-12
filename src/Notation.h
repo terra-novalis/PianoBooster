@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __NOTATION_H__
-#define __NOTATION_H__
+#pragma once
 
 #include <cassert>
 
@@ -221,6 +220,3 @@ private:
     static bool m_cfg_displayCourtesyAccidentals;
     static int cfg_param[NOTATE_MAX_PARAMS];
 };
-
-#endif  // __NOTATION_H__
-

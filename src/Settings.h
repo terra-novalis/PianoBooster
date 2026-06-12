@@ -24,8 +24,7 @@
 
 */
 
-#ifndef __SETTINGS_H__
-#define __SETTINGS_H__
+#pragma once
 
 #include <QSettings>
 #include <QDomDocument>
@@ -209,5 +208,3 @@ private:
     QStringList m_fluidSoundFontNames = QStringList();
     bool m_pianistActive;
 };
-
-#endif // __SETTINGS_H__

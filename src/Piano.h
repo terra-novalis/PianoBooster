@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __PIANO_H__
-#define __PIANO_H__
+#pragma once
 
 #include "Draw.h"
 #include "Chord.h"
@@ -89,5 +88,3 @@ private:
     CChord m_badChord;
     bool m_rhythmTapping;
 };
-
-#endif //__PIANO_H__

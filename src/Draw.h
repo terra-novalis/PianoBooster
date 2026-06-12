@@ -25,8 +25,7 @@
 
 */
 /*********************************************************************************/
-#ifndef __DRAW_H__
-#define __DRAW_H__
+#pragma once
 
 #ifdef _WIN32
   #include <windows.h>
@@ -132,5 +131,3 @@ private:
     FTFont *font;
 #endif
 };
-
-#endif //__DRAW_H__

@@ -24,8 +24,7 @@
 
 */
 
-#ifndef __QT_WINDOW_H__
-#define __QT_WINDOW_H__
+#pragma once
 
 #include <QtWidgets>
 
@@ -230,5 +229,3 @@ private:
 
     QAction *m_recentFileActs[maxRecentFiles()];
 };
-
-#endif // __QT_WINDOW_H__

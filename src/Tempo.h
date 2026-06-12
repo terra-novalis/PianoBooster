@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __TEMPO_H__
-#define __TEMPO_H__
+#pragma once
 
 #include "MidiEvent.h"
 #include "MidiFile.h"
@@ -107,6 +106,3 @@ private:
     CChord *m_savedWantedChord; // A copy of the wanted chord complete with both left and right parts
 
 };
-
-#endif  // __TEMPO_H__
-
