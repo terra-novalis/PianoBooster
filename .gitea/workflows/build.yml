@@ -1,0 +1,26 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - "develop"
+      - "main"
+
+jobs:
+  arch-build:
+    runs-on: ubuntu-22.04
+    container: archlinux:base-devel
+    steps:
+      - name: Install dependencies
+        run: pacman -Syu --noconfirm git cmake qt6-base qt6-5compat qt6-tools ftgl rtmidi fluidsynth soundfont-fluid catch2
+      - name: Checkout
+        run: |
+          git init .
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 origin "${GITHUB_SHA}"
+          git checkout FETCH_HEAD
+      - name: Build
+        run: cmake -B build -S . -DQT_PACKAGE_NAME=Qt6 && cmake --build build -j$(nproc)
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
