@@ -28,6 +28,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "MidiEvent.h"
 #include "Queue.h"
 #include "MidiDevice.h"
@@ -208,8 +210,8 @@ protected:
     CScore* m_scoreWin;
     CSettings* m_settings;
 
-    CQueue<CMidiEvent>* m_songEventQueue;
-    CQueue<CChord>* m_wantedChordQueue;
+    std::unique_ptr<CQueue<CMidiEvent>> m_songEventQueue;
+    std::unique_ptr<CQueue<CChord>> m_wantedChordQueue;
 
     eventBits_t m_realTimeEventBits; //used to signal real time events to the caller of task()
 
@@ -264,8 +266,8 @@ private:
     }
 
     CRating m_rating;
-    CQueue<CMidiEvent>* m_savedNoteQueue;
-    CQueue<CMidiEvent>* m_savedNoteOffQueue;
+    std::unique_ptr<CQueue<CMidiEvent>> m_savedNoteQueue;
+    std::unique_ptr<CQueue<CMidiEvent>> m_savedNoteOffQueue;
     CMidiEvent m_nextMidiEvent;
     void setFollowSkillAdvanced(bool enable);
 

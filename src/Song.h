@@ -28,6 +28,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include <QString>
 
 #include "Notation.h"
@@ -43,17 +45,13 @@ public:
     CSong()
     {
         CStavePos::setKeySignature( NOT_USED, 0 );
-        m_midiFile = new CMidiFile;
-        m_trackList = new CTrackList;
+        m_midiFile = std::make_unique<CMidiFile>();
+        m_trackList = std::make_unique<CTrackList>();
 
         reset();
     }
 
-    ~CSong()
-    {
-        delete m_midiFile;
-        delete m_trackList;
-    }
+    ~CSong() = default;
 
     void reset()
     {
@@ -80,7 +78,7 @@ public:
 
     void setActiveChannel(int part);
     void setPlayMode(playMode_t mode);
-    CTrackList* getTrackList() {return m_trackList;}
+    CTrackList* getTrackList() {return m_trackList.get();}
     void refreshScroll();
 
     const QString &getSongTitle() {return m_songTitle;}
@@ -88,10 +86,10 @@ public:
 private:
     void midiFileInfo();
 
-    CMidiFile * m_midiFile;
+    std::unique_ptr<CMidiFile> m_midiFile;
     CFindChord m_findChord;
     bool m_reachedMidiEof;
     CChord m_fakeChord;  // the chord played with the tab key
-    CTrackList* m_trackList;
+    std::unique_ptr<CTrackList> m_trackList;
     QString m_songTitle;
 };

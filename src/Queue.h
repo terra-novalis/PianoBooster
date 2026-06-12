@@ -28,41 +28,33 @@
 
 #pragma once
 
-#include <assert.h>
+#include <atomic>
+#include <cassert>
+#include <vector>
 
-// A Queue or circular buffer also also call a FIFO a First In First Out buffer
-// different threads could be running each end of the queue
-
-//
+// Lock-light circular FIFO; one thread may push() while another pops()
 template <class TYPE>
-
 class CQueue
 {
 public:
-    explicit CQueue(int size)
+    explicit CQueue(int size) : m_buffer(size), m_size(size)
     {
-        m_size = size;
-        m_buffer = new TYPE[size];
         clear();
-    }
-
-    ~CQueue()
-    {
-        delete [] m_buffer;
     }
 
     void clear()
     {
-        m_count = m_head = m_tail=0;
+        m_count = 0;
+        m_head = m_tail = 0;
     }
 
-    // pushes the item into the queue and returns a pointer to the item in the buffer
+    // Pushes the item into the queue; returns a pointer to the stored copy.
     TYPE* push(TYPE c)
     {
         if (!space())
         {
             assert(false);
-            return 0;
+            return nullptr;
         }
         TYPE* itemPtr = &m_buffer[m_head];
         m_buffer[m_head] = c;
@@ -70,53 +62,47 @@ public:
         if (m_head >= m_size)
             m_head = 0;
 
-        // This must be last if a different thread is using pop()
-        m_count++;
+        m_count.fetch_add(1, std::memory_order_release);
         return itemPtr;
     }
 
     TYPE pop()
     {
-        TYPE c;
         if (!length())
         {
             assert(false);
             return m_buffer[m_tail];
         }
-        c = m_buffer[m_tail++];
+        TYPE c = m_buffer[m_tail++];
         if (m_tail >= m_size)
             m_tail = 0;
 
-        // This must be last if a different thread is using push()
-        m_count--;
+        m_count.fetch_sub(1, std::memory_order_release);
         return c;
     }
 
-    // returns a pointer to the item starting at the end of the queue
-    TYPE * indexPtr(int index)
+    TYPE* indexPtr(int index)
     {
-        int offset;
         if (index >= length())
         {
             assert(false);
             return &m_buffer[m_head];
         }
-        offset = m_tail + index;
+        int offset = m_tail + index;
         if (offset >= m_size)
             offset -= m_size;
         return &m_buffer[offset];
     }
 
-    TYPE index(int index){ return *indexPtr(index);}
+    TYPE index(int index) { return *indexPtr(index); }
 
-    int length() {return m_count;}
-    int space() {return m_size - m_count;}
+    int length() { return m_count.load(std::memory_order_acquire); }
+    int space()  { return m_size - m_count.load(std::memory_order_acquire); }
+
 private:
-    TYPE * m_buffer;
+    std::vector<TYPE> m_buffer;
     int m_size;
-    int m_head;
-    int m_tail;
-
-    // this should be atomic operation when two different threads are at each end of the queue
-    volatile int m_count;
+    int m_head = 0;
+    int m_tail = 0;
+    std::atomic<int> m_count{0};
 };

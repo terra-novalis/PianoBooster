@@ -46,10 +46,10 @@ CConductor::CConductor()
     m_settings = nullptr;
     m_piano = nullptr;
 
-    m_songEventQueue = new CQueue<CMidiEvent>(1000);
-    m_wantedChordQueue = new CQueue<CChord>(1000);
-    m_savedNoteQueue = new CQueue<CMidiEvent>(200);
-    m_savedNoteOffQueue = new CQueue<CMidiEvent>(200);
+    m_songEventQueue = std::make_unique<CQueue<CMidiEvent>>(1000);
+    m_wantedChordQueue = std::make_unique<CQueue<CChord>>(1000);
+    m_savedNoteQueue = std::make_unique<CQueue<CMidiEvent>>(200);
+    m_savedNoteOffQueue = std::make_unique<CQueue<CMidiEvent>>(200);
     m_playing = false;
     m_transpose = 0;
     m_latencyFix = 0;
@@ -78,13 +78,7 @@ CConductor::CConductor()
     testWrongNoteSound(false);
 }
 
-CConductor::~CConductor()
-{
-    delete m_songEventQueue;
-    delete m_wantedChordQueue;
-    delete m_savedNoteQueue;
-    delete m_savedNoteOffQueue;
-}
+CConductor::~CConductor() = default;
 
 void CConductor::reset()
 {
