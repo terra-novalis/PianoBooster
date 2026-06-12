@@ -27,6 +27,7 @@
 /*********************************************************************************/
 
 #pragma once
+#include <memory>
 #include <QString>
 #include <string>
 #include <fstream>
@@ -55,7 +56,6 @@ public:
 
     ~CMidiTrack()
     {
-        delete m_trackEventQueue;
         for ( int chan =0; chan <MAX_MIDI_CHANNELS; chan++ )
         {
             delete [] m_noteOnEventPtr[chan];
@@ -159,7 +159,7 @@ private:
     std::streampos m_filePos;
     dword_t m_trackLength;
     dword_t m_trackLengthCounter;
-    CQueue<CMidiEvent>* m_trackEventQueue;
+    std::unique_ptr<CQueue<CMidiEvent>> m_trackEventQueue;
     byte_t m_savedRunningStatus;
     int m_deltaTime;
     int m_currentTime;      // The current time (all the delta times added up)

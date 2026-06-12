@@ -58,7 +58,7 @@ CDraw::CDraw(CSettings* settings)
     for (int i=0;i<listPathFonts.size();i++){
         QFile file(listPathFonts.at(i));
         if (file.exists()){
-            font = new FTBitmapFont(listPathFonts.at(i).toStdString().c_str());
+            font = std::make_unique<FTBitmapFont>(listPathFonts.at(i).toStdString().c_str());
             break;
         }
     }

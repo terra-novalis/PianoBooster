@@ -39,6 +39,7 @@
   #include <GL/glu.h>
 #endif
 #ifndef NO_USE_FTGL
+#include <memory>
 #include <FTGL/ftgl.h>
 #endif
 #include <QObject>
@@ -74,11 +75,7 @@ public:
 
     CDraw(CSettings* settings);
 
-    ~CDraw(){
-#ifndef NO_USE_FTGL
-        if (font!=nullptr) delete font;
-#endif
-    }
+    ~CDraw() = default;
 
     void scrollVertex(float x, float y)
     {
@@ -128,6 +125,6 @@ private:
     CScrollProperties m_scrollPropertiesHorizontal;
     CScrollProperties m_scrollPropertiesVertical;
 #ifndef NO_USE_FTGL
-    FTFont *font;
+    std::unique_ptr<FTFont> font;
 #endif
 };

@@ -78,7 +78,7 @@ CMidiTrack::CMidiTrack(std::fstream& file, int no) :m_file(file), m_trackNumber(
         errorFail(SMF_ERROR_TOO_MANY_TRACK);
         return;
     }
-    m_trackEventQueue = new CQueue<CMidiEvent>(static_cast<int>(m_trackLength/3ul)); // The minimum bytes per event is 3
+    m_trackEventQueue = std::make_unique<CQueue<CMidiEvent>>(static_cast<int>(m_trackLength/3ul)); // The minimum bytes per event is 3
 }
 
 void CMidiTrack::ppDebugTrack(int level, const char *msg, ...)
