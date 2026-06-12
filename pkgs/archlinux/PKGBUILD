@@ -1,0 +1,38 @@
+# Maintainer: Terra DeSimone <viva@terra.style>
+# Based on AUR package by Frantic1048 <archer@frantic1048.com>
+#                      and Artem Klevtsov <a.a.klevtsov@gmail.com>
+
+pkgname='pianobooster'
+pkgdesc='A MIDI file player that teaches you how to play the piano'
+pkgver=1.0.0
+pkgrel=1
+depends=('fluidsynth' 'ftgl' 'hicolor-icon-theme' 'qt6-base' 'qt6-5compat' 'rtmidi')
+makedepends=('cmake' 'qt6-tools')
+optdepends=(
+    'fluid-soundfont-gm: General MIDI soundfont for software synthesis'
+    'qt6-translations: localization'
+)
+conflicts=('pianobooster-git')
+replaces=('pianobooster-git')
+arch=('x86_64')
+url='https://www.pianobooster.org'
+license=('GPL-3.0-or-later')
+source=("https://github.com/pianobooster/PianoBooster/archive/v${pkgver}.tar.gz")
+# Run `updpkgsums` to populate before publishing to AUR
+sha512sums=('SKIP')
+
+build() {
+    cd "${srcdir}/PianoBooster-${pkgver}"
+    cmake \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DQT_PACKAGE_NAME=Qt6 \
+        -DWITH_MAN=ON \
+        .
+    make -j$(nproc)
+}
+
+package() {
+    cd "${srcdir}/PianoBooster-${pkgver}"
+    make -C build DESTDIR="${pkgdir}" install
+}
