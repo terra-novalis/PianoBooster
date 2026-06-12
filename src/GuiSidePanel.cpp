@@ -81,7 +81,7 @@ void GuiSidePanel::init(CSong* songObj, CTrackList* trackList, GuiTopBar* topBar
     //FIXME rhythmTappingCombo->addItem(tr("Drums+M"));
 
     on_rhythmTappingCombo_activated(m_settings->value("SidePanel/rhythmTapping",0).toInt());
-    rhythmTappingCombo->setCurrentIndex(m_song->cfg_rhythmTapping);
+    rhythmTappingCombo->setCurrentIndex(m_song->rhythmTapping());
 
     repeatSong->setChecked(m_settings->value("SidePanel/repeatSong",false).toBool());
     connect(repeatSong,SIGNAL(stateChanged(int)),this,SLOT(on_repeatSong_released()));
@@ -188,7 +188,7 @@ void GuiSidePanel::autoSetMuteYourPart()
     bool checked = true;
     if (m_song->getPlayMode() == PB_PLAY_MODE_rhythmTapping)
     {
-        if (m_song->cfg_rhythmTapping == PB_RHYTHM_TAP_drumsOnly)
+        if (m_song->rhythmTapping() == PB_RHYTHM_TAP_drumsOnly)
             checked = false;
     }
 
@@ -302,13 +302,13 @@ void GuiSidePanel::on_rhythmTappingCombo_activated (int index)
     switch (index)
     {
         case 1 :
-            m_song->cfg_rhythmTapping = PB_RHYTHM_TAP_mellodyOnly;
+            m_song->setRhythmTapping(PB_RHYTHM_TAP_mellodyOnly);
             break;
         case 2 :
-            m_song->cfg_rhythmTapping = PB_RHYTHM_TAP_drumsAndMellody;
+            m_song->setRhythmTapping(PB_RHYTHM_TAP_drumsAndMellody);
            break;
         default:
-            m_song->cfg_rhythmTapping = PB_RHYTHM_TAP_drumsOnly;
+            m_song->setRhythmTapping(PB_RHYTHM_TAP_drumsOnly);
     }
     autoSetMuteYourPart();
 }

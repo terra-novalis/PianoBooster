@@ -202,9 +202,14 @@ public:
         m_track2ChannelLookUp[trackNumber] = channelNumber;
     }
 
-    bool cfg_timingMarkersFlag;
-    stopPointMode_t cfg_stopPointMode;
-    rhythmTapping_t cfg_rhythmTapping;
+    bool timingMarkersFlag() const { return m_timingMarkersFlag; }
+    void setTimingMarkersFlag(bool f) { m_timingMarkersFlag = f; }
+
+    stopPointMode_t stopPointMode() const { return m_stopPointMode; }
+    void setStopPointMode(stopPointMode_t m) { m_stopPointMode = m; }
+
+    rhythmTapping_t rhythmTapping() const { return m_rhythmTapping; }
+    void setRhythmTapping(rhythmTapping_t r) { m_rhythmTapping = r; }
 
 protected:
     CScore* m_scoreWin;
@@ -313,4 +318,8 @@ private:
     bool m_mutePianistPart;
     int m_latencyFix;     // Try to fix the latency (put the time in msec, 0 disables it)
     int m_track2ChannelLookUp[MAX_MIDI_TRACKS];
+
+    bool m_timingMarkersFlag;
+    stopPointMode_t m_stopPointMode;
+    rhythmTapping_t m_rhythmTapping;
 };
