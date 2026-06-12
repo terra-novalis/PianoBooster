@@ -309,7 +309,7 @@ public:
          default:
            {
              char s[16];
-             sprintf(s, "%2x", atype);
+             snprintf(s, sizeof(s), "%2x", atype);
              r = s;
            }
          }

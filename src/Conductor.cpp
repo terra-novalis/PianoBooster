@@ -64,9 +64,9 @@ CConductor::CConductor()
     m_realTimeEventBits = 0;
     m_mutePianistPart = false;
     setPianistChannels(1-1,2-1);
-    cfg_timingMarkersFlag = false;
-    cfg_stopPointMode = PB_STOP_POINT_MODE_automatic;
-    cfg_rhythmTapping = PB_RHYTHM_TAP_drumsOnly;
+    m_timingMarkersFlag = false;
+    m_stopPointMode = PB_STOP_POINT_MODE_automatic;
+    m_rhythmTapping = PB_RHYTHM_TAP_drumsOnly;
     m_cfg_rhythmTapRightHandDrumSound = 40;
     m_cfg_rhythmTapLeftHandDrumSound = 41;
 
@@ -425,9 +425,9 @@ void CConductor::setFollowSkillAdvanced(bool enable)
         m_cfg_earlyNotesPoint = m_cfg_imminentNotesOffPoint; //disable the early notes
     }
 
-    if (cfg_stopPointMode == PB_STOP_POINT_MODE_onTheBeat)
+    if (m_stopPointMode == PB_STOP_POINT_MODE_onTheBeat)
         enable = false;
-    if (cfg_stopPointMode == PB_STOP_POINT_MODE_afterTheBeat)
+    if (m_stopPointMode == PB_STOP_POINT_MODE_afterTheBeat)
         enable = true;
     if (m_playMode == PB_PLAY_MODE_rhythmTapping)
         enable = true;
@@ -585,7 +585,7 @@ void CConductor::expandPianistInput(CMidiEvent inputNote)
                 if (chord.getNote(i).part() == targetPart  && playingMusic())
                 {
                     newNote.setNote(chord.getNote(i).pitch());
-                    if ( notesFound >= 1 && cfg_rhythmTapping == PB_RHYTHM_TAP_drumsOnly)
+                    if ( notesFound >= 1 && m_rhythmTapping == PB_RHYTHM_TAP_drumsOnly)
                         newNote.setVelocity(-1);
                     else
                         chordForOneHand.addNote(targetPart, chord.getNote(i).pitch());
@@ -636,7 +636,7 @@ void CConductor::pianistInput(CMidiEvent inputNote)
             m_goodPlayedNotes.addNote(hand, inputNote.note());
             m_piano->addPianistNote(hand, inputNote,true);
             qint64 pianistTiming;
-            if  ( ( cfg_timingMarkersFlag && m_followSkillAdvanced ) || m_playMode == PB_PLAY_MODE_rhythmTapping )
+            if  ( ( m_timingMarkersFlag && m_followSkillAdvanced ) || m_playMode == PB_PLAY_MODE_rhythmTapping )
                 pianistTiming = m_pianistTiming;
             else
                 pianistTiming = NOT_USED;
@@ -693,7 +693,7 @@ void CConductor::pianistInput(CMidiEvent inputNote)
                         m_goodPlayedNotes.addNote(hand, inputNote.note());
                         m_piano->addPianistNote(hand, inputNote,true);
                         qint64 pianistTiming;
-                        if  ( ( cfg_timingMarkersFlag && m_followSkillAdvanced ) || m_playMode == PB_PLAY_MODE_rhythmTapping )
+                        if  ( ( m_timingMarkersFlag && m_followSkillAdvanced ) || m_playMode == PB_PLAY_MODE_rhythmTapping )
                           pianistTiming = m_pianistTiming;
                         else
                           pianistTiming = NOT_USED;
@@ -757,7 +757,7 @@ void CConductor::pianistInput(CMidiEvent inputNote)
             bool playDrumBeat = false;
             if ( inputNote.channel() != MIDI_DRUM_CHANNEL)
             {
-                if (cfg_rhythmTapping != PB_RHYTHM_TAP_drumsOnly || m_playMode != PB_PLAY_MODE_rhythmTapping)
+                if (m_rhythmTapping != PB_RHYTHM_TAP_drumsOnly || m_playMode != PB_PLAY_MODE_rhythmTapping)
                 {
                     inputNote.setChannel(m_pianistGoodChan);
                     playTrackEvent( inputNote );
@@ -768,7 +768,7 @@ void CConductor::pianistInput(CMidiEvent inputNote)
                 playDrumBeat = true;
             }
 
-            if (cfg_rhythmTapping != PB_RHYTHM_TAP_mellodyOnly && m_playMode == PB_PLAY_MODE_rhythmTapping)
+            if (m_rhythmTapping != PB_RHYTHM_TAP_mellodyOnly && m_playMode == PB_PLAY_MODE_rhythmTapping)
                 playDrumBeat = true;
 
             if (playDrumBeat)

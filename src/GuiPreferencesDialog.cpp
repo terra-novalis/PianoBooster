@@ -145,29 +145,29 @@ void GuiPreferencesDialog::init(CSong* song, CSettings* settings, CGLView * glVi
     m_settings = settings;
     m_glView = glView;
 
-    timingMarkersCheck->setChecked(m_song->cfg_timingMarkersFlag);
+    timingMarkersCheck->setChecked(m_song->timingMarkersFlag());
     showNoteNamesCheck->setChecked(m_settings->isNoteNamesEnabled());
     courtesyAccidentalsCheck->setChecked(m_settings->displayCourtesyAccidentals());
     showTutorPagesCheck->setChecked(m_settings->isTutorPagesEnabled());
     followThroughErrorsCheck->setChecked(m_settings->isFollowThroughErrorsEnabled());
     showColoredNotesCheck->setChecked(m_settings->isColoredNotesEnabled());
 
-    followStopPointCombo->setCurrentIndex(m_song->cfg_stopPointMode);
+    followStopPointCombo->setCurrentIndex(m_song->stopPointMode());
 
     initLanguageCombo();
 }
 
 void GuiPreferencesDialog::accept()
 {
-    m_song->cfg_timingMarkersFlag = timingMarkersCheck->isChecked();
-    m_settings->setValue("Score/TimingMarkers", m_song->cfg_timingMarkersFlag );
+    m_song->setTimingMarkersFlag(timingMarkersCheck->isChecked());
+    m_settings->setValue("Score/TimingMarkers", m_song->timingMarkersFlag());
     m_settings->setNoteNamesEnabled( showNoteNamesCheck->isChecked());
     m_settings->setCourtesyAccidentals( courtesyAccidentalsCheck->isChecked());
     m_settings->setTutorPagesEnabled( showTutorPagesCheck->isChecked());
     m_settings->setFollowThroughErrorsEnabled( followThroughErrorsCheck->isChecked());
     m_settings->setColoredNotes( showColoredNotesCheck->isChecked());
-    m_song->cfg_stopPointMode = static_cast<stopPointMode_t> (followStopPointCombo->currentIndex());
-    m_settings->setValue("Score/StopPointMode", m_song->cfg_stopPointMode );
+    m_song->setStopPointMode(static_cast<stopPointMode_t>(followStopPointCombo->currentIndex()));
+    m_settings->setValue("Score/StopPointMode", m_song->stopPointMode());
 
     m_settings->setValue("General/lang", languageCombo->currentData().toString());
 

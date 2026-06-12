@@ -129,9 +129,9 @@ QtWindow::QtWindow()
 
     m_song->setLatencyFix(m_settings->value("Midi/Latency", 0).toInt());
 
-    m_song->cfg_timingMarkersFlag = m_settings->value("Score/TimingMarkers", m_song->cfg_timingMarkersFlag ).toBool();
-    m_song->cfg_stopPointMode = static_cast<stopPointMode_t> (m_settings->value("Score/StopPointMode", m_song->cfg_stopPointMode ).toInt());
-    m_song->cfg_rhythmTapping = static_cast<rhythmTapping_t> (m_settings->value("Score/RtyhemTappingMode", m_song->cfg_rhythmTapping ).toInt());
+    m_song->setTimingMarkersFlag(m_settings->value("Score/TimingMarkers", m_song->timingMarkersFlag()).toBool());
+    m_song->setStopPointMode(static_cast<stopPointMode_t>(m_settings->value("Score/StopPointMode", m_song->stopPointMode()).toInt()));
+    m_song->setRhythmTapping(static_cast<rhythmTapping_t>(m_settings->value("Score/RtyhemTappingMode", m_song->rhythmTapping()).toInt()));
 
     m_song->reconnectMidi();
 
