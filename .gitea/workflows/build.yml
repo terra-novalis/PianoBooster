@@ -12,10 +12,14 @@ jobs:
     runs-on: ubuntu-22.04
     container: archlinux:base-devel
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
       - name: Install dependencies
-        run: pacman -Syu --noconfirm cmake qt6-base qt6-tools ftgl rtmidi fluidsynth fluid-soundfont-gm catch2
+        run: pacman -Syu --noconfirm git cmake qt6-base qt6-tools ftgl rtmidi fluidsynth fluid-soundfont-gm catch2
+      - name: Checkout
+        run: |
+          git clone --depth=1 \
+            "https://x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git" \
+            .
+          git checkout "${GITHUB_SHA}"
       - name: Build
         run: cmake -B build -S . -DQT_PACKAGE_NAME=Qt6 && cmake --build build -j$(nproc)
       - name: Test
