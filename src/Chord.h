@@ -36,13 +36,13 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 //! @brief The part for each hand uses a different midi channel
-typedef enum
+enum whichPart_t
 {
     PB_PART_both    = 200, // keep well clear of real midi channels
     PB_PART_right,
     PB_PART_left,
     PB_PART_none,
-} whichPart_t;
+};
 
 #define MAX_CHORD_NOTES    20  // The maximum notes in a chord well we only have 10 fingers
 

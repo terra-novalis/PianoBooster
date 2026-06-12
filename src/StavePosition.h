@@ -31,10 +31,10 @@
 #include "Util.h"
 #include "Chord.h"
 
-typedef  struct {
+struct staveLookup_t {
     int pianoNote;   // 1 is Middle C, 2 is D
     int accidental;
-} staveLookup_t;
+};
 
 #define NOT_USED 0x7fffffff
 

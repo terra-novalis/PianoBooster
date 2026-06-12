@@ -134,7 +134,7 @@ bool CMidiDeviceFluidSynth::openMidiPort(midiType_t type, const QString &portNam
     }
     fluid_synth_set_gain(m_synth, qsettings->value("FluidSynth/masterGainSpin", FLUID_DEFAULT_GAIN).toFloat()/100.0f );
     m_validConnection = true;
-    if (Cfg::logLevel >= LOG_LEVEL_DEBUG) {
+    if (Cfg::logLevel >= Cfg::LOG_LEVEL_DEBUG) {
         s_debug_fluid_settings = m_fluidSettings;
         fluid_settings_foreach(m_fluidSettings, 0, debug_settings_foreach_func);
     }

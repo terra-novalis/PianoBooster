@@ -41,32 +41,30 @@ class CScore;
 class CPiano;
 class CSettings;
 
-typedef enum {
+enum followState_t {
     PB_FOLLOW_searching,
     PB_FOLLOW_earlyNotes,
     PB_FOLLOW_waiting
-} followState_t;
+};
 
-enum {
+enum playMode_t {
     PB_PLAY_MODE_listen,
     PB_PLAY_MODE_rhythmTapping,
     PB_PLAY_MODE_followYou,
     PB_PLAY_MODE_playAlong
 };
 
-typedef int playMode_t;
-
-typedef enum {
+enum rhythmTapping_t {
     PB_RHYTHM_TAP_drumsOnly,
     PB_RHYTHM_TAP_mellodyOnly,
     PB_RHYTHM_TAP_drumsAndMellody
-} rhythmTapping_t;
+};
 
-typedef enum {
+enum stopPointMode_t {
     PB_STOP_POINT_MODE_automatic,
     PB_STOP_POINT_MODE_onTheBeat,
     PB_STOP_POINT_MODE_afterTheBeat
-} stopPointMode_t;
+};
 
 /*!
  * @brief   xxxxx.

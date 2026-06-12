@@ -33,17 +33,17 @@
 #include "Settings.h"
 
 
-typedef struct {
-        float posY;
-        float posYOriginal;
-        int type; // not used
-        int pitch;
-} noteNameItem_t;
+struct noteNameItem_t {
+    float posY;
+    float posYOriginal;
+    int type; // not used
+    int pitch;
+};
 
-typedef struct {
-        int pitchKey;       // This used to fined the Saved note off;
-        CChord savedNoteOffChord;
-} savedNoteOffChord_t;
+struct savedNoteOffChord_t {
+    int pitchKey;
+    CChord savedNoteOffChord;
+};
 
 
 class CPiano : protected CDraw
