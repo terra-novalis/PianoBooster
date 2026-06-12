@@ -6,4 +6,9 @@ endif(COMMAND cmake_policy)
 # set project's name
 PROJECT( pianobooster )
 
+option(BUILD_TESTS "Build the unit tests (run with ctest)" ON)
+if(BUILD_TESTS)
+    enable_testing()
+endif()
+
 ADD_SUBDIRECTORY(src build)
