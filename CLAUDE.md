@@ -12,13 +12,19 @@ cmake --build build -j$(nproc)
 
 Debug: add `-DCMAKE_BUILD_TYPE=Debug` (use `build-debug` dir).
 
-Arch deps: `cmake qt6-base qt6-tools ftgl rtmidi fluidsynth fluid-soundfont-gm`. Debian deps: see BUILD.md.
+Tests (Catch2, in `tests/`; built by default):
 
-CMake options: `WITH_INTERNAL_FLUIDSYNTH` (ON), `USE_FTGL` (ON), `USE_BUNDLED_RTMIDI` (OFF on Linux), `ENABLE_WARNINGS` (OFF), `TREAT_WARNINGS_AS_ERRORS` (OFF).
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+Arch deps: `cmake qt6-base qt6-tools ftgl rtmidi fluidsynth fluid-soundfont-gm catch2`. Debian deps: see BUILD.md (Catch2 is fetched via FetchContent if no system v3).
+
+CMake options: `WITH_INTERNAL_FLUIDSYNTH` (ON), `USE_FTGL` (ON), `USE_BUNDLED_RTMIDI` (OFF on Linux), `BUILD_TESTS` (ON), `ENABLE_WARNINGS` (OFF), `TREAT_WARNINGS_AS_ERRORS` (OFF).
 
 ## Architecture
 
-All source in `src/`. No tests exist (CI builds only; harness tracked in issues #15/#3).
+All source in `src/`. Unit tests in `tests/` (Catch2/CTest) cover `CQueue`, `CMidiEvent`, `CBar`; broader coverage tracked in issue #3.
 
 Core engine (real-time, no Qt dependency):
 - `MidiFile`/`MidiTrack`/`Merge` — MIDI parsing → flat `CMidiEvent` stream
@@ -48,8 +54,6 @@ Data flow: `CMidiFile` → `CQueue<CMidiEvent>` → `CConductor` → `CMidiDevic
 
 ## Known Technical Debt
 
-1. **No tests** — structural refactors are unverified (issues #15, #3).
+1. **Thin test coverage** — only `CQueue`/`CMidiEvent`/`CBar` are tested; `CConductor`, `CChord`, `CRating` are not (issue #3).
 2. **`Cfg` global** — static mutable state blocks isolated testing.
 3. **Deep inheritance for composition** — `CSong → CConductor → CMidiDevice`.
-
-Items 2–3 need a test harness first.

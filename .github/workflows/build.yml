@@ -36,6 +36,7 @@ jobs:
           cd build
           cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DQT_PACKAGE_NAME=Qt5
           make -j$(nproc)
+          ctest --output-on-failure
           make install DESTDIR=AppDir
           # Package
           export QT_SELECT=5
@@ -89,6 +90,7 @@ jobs:
           cd build
           cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DQT_PACKAGE_NAME=Qt6
           make -j$(nproc)
+          ctest --output-on-failure
           make install DESTDIR=AppDir
           # Package
           export QT_SELECT=6

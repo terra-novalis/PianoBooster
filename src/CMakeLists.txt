@@ -315,6 +315,12 @@ if(NOT NO_LANGS)
     ADD_SUBDIRECTORY(../translations ../build/translations)
 endif(NOT NO_LANGS)
 
+# Unit tests live outside src/ but are added from here so the Qt package
+# discovery above is in scope for the test target.
+if(BUILD_TESTS)
+    ADD_SUBDIRECTORY(../tests ../build/tests)
+endif()
+
 if(DEBUG_LOG_TRACE)
     ADD_DEFINITIONS(-DPB_LOG_TRACE)
 endif()
