@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __MIDI_DEVICE_H__
-#define __MIDI_DEVICE_H__
+#pragma once
 
 #include "Util.h"
 /*!
@@ -79,5 +78,3 @@ private:
     CMidiDeviceBase* m_selectedMidiOutputDevice;
     bool m_validOutput;
 };
-
-#endif //__MIDI_DEVICE_H__

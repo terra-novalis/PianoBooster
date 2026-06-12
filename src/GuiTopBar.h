@@ -25,8 +25,7 @@
 
 */
 /*********************************************************************************/
-#ifndef __GUITOPBAR_H__
-#define __GUITOPBAR_H__
+#pragma once
 
 #include <QtWidgets>
 
@@ -86,5 +85,3 @@ private:
 
     bool m_atTheEndOfTheSong;
 };
-
-#endif //__GUITOPBAR_H__

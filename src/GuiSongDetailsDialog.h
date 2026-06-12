@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __GUISONGDETAILSDIALOG_H__
-#define __GUISONGDETAILSDIALOG_H__
+#pragma once
 
 #include <QtWidgets>
 
@@ -58,5 +57,3 @@ private:
     CSong* m_song;
     CTrackList* m_trackList;
 };
-
-#endif //__GUISONGDETAILSDIALOG_H__

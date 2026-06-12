@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __CONDUCTOR_H__
-#define __CONDUCTOR_H__
+#pragma once
 
 #include "MidiEvent.h"
 #include "Queue.h"
@@ -313,5 +312,3 @@ private:
     int m_latencyFix;     // Try to fix the latency (put the time in msec, 0 disables it)
     int m_track2ChannelLookUp[MAX_MIDI_TRACKS];
 };
-
-#endif //__CONDUCTOR_H__

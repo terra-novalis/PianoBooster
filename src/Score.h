@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef _SCORE_H_
-#define _SCORE_H_
+#pragma once
 
 #include "Scroll.h"
 #include "Piano.h"
@@ -146,5 +145,3 @@ private:
     GLuint m_stavesDisplayListId;
 
 };
-
-#endif // _SCORE_H_

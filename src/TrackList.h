@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __TRACK_LIST_H__
-#define __TRACK_LIST_H__
+#pragma once
 
 #include <QString>
 #include <QList>
@@ -155,8 +154,8 @@ Q_OBJECT
 public:
     CTrackList()
     {
-        m_song = 0;
-        m_settings = 0;
+        m_song = nullptr;
+        m_settings = nullptr;
         reset(0);
     }
 
@@ -209,5 +208,3 @@ private:
     int m_noteFrequency[MAX_MIDI_CHANNELS][MAX_MIDI_NOTES];
 
 };
-
-#endif //__TRACK_LIST_H__

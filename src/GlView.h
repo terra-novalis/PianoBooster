@@ -25,8 +25,7 @@
 
 */
 /*********************************************************************************/
-#ifndef __GLVIEW_H__
-#define __GLVIEW_H__
+#pragma once
 #include <QTime>
 #include <QBasicTimer>
 #include <QElapsedTimer>
@@ -96,5 +95,3 @@ private:
     eventBits_t m_eventBits;
     bool m_allowedTimerEvent;
 };
-
-#endif // __GLVIEW_H__

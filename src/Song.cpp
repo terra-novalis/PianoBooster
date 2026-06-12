@@ -56,7 +56,7 @@ void CSong::loadSong(const QString & filename)
      fn = fn.replace('/','\\');
 #endif
     m_midiFile->setLogLevel(3);
-    m_midiFile->openMidiFile(string(fn.toLocal8Bit().data()));
+    m_midiFile->openMidiFile(std::string(fn.toLocal8Bit().data()));
     ppLogInfo("Opening song %s",  fn.toLocal8Bit().data());
     transpose(0);
     midiFileInfo();

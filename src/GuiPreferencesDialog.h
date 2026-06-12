@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __GUIPREFERENCESDIALOG_H__
-#define __GUIPREFERENCESDIALOG_H__
+#pragma once
 
 #include <QtWidgets>
 
@@ -57,5 +56,3 @@ private:
     CSong* m_song;
     CGLView *m_glView;
 };
-
-#endif //__GUIPREFERENCESDIALOG_H__

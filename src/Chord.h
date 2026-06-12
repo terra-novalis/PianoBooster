@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __CHORD_H__
-#define __CHORD_H__
+#pragma once
 
 #include <assert.h>
 
@@ -217,5 +216,3 @@ private:
     int m_cfg_ChordNoteGap;
     int m_cfg_ChordMaxLength;
 };
-
-#endif  // __CHORD_H__

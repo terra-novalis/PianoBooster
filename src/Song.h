@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __SONG_H__
-#define __SONG_H__
+#pragma once
 
 #include <QString>
 
@@ -96,6 +95,3 @@ private:
     CTrackList* m_trackList;
     QString m_songTitle;
 };
-
-#endif  // __SONG_H__
-

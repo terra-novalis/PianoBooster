@@ -26,8 +26,7 @@
 */
 /////////////////////////////////////////////////////////////////////////////
 
-#ifndef __MIDIFILE_H__
-#define __MIDIFILE_H__
+#pragma once
 
 #include <string>
 #include <fstream>
@@ -37,7 +36,6 @@
 
 #define DEFAULT_PPQN        96      /* Standard value for pulse per quarter note */
 
-using namespace std;
 #define MAX_TRACKS  40
 
 // Reads data from a standard MIDI file
@@ -50,7 +48,7 @@ public:
         m_ppqn = DEFAULT_PPQN;
         setSize(MAX_TRACKS);
         for (int i = 0; i < arraySize(m_tracks); i++)
-            m_tracks[i] = 0;
+            m_tracks[i] = nullptr;
         m_numberOfTracks = 0;
     }
 
@@ -72,13 +70,10 @@ private:
     bool checkMidiEventFromStream(int streamIdx);
     CMidiEvent fetchMidiEventFromStream(int streamIdx);
     void midiError(midiErrors_t error) {m_midiError = error;}
-    fstream m_file;
+    std::fstream m_file;
     static int m_ppqn;
     midiErrors_t m_midiError;
     CMidiTrack* m_tracks[MAX_TRACKS];
     QString m_songTitle;
     int m_numberOfTracks;
 };
-
-#endif // __MIDIFILE_H__
-

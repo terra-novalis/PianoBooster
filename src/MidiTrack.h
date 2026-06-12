@@ -26,15 +26,12 @@
 */
 /*********************************************************************************/
 
-#ifndef __MIDITRACK_H__
-#define __MIDITRACK_H__
+#pragma once
 #include <QString>
 #include <string>
 #include <fstream>
 #include "Queue.h"
 #include "MidiEvent.h"
-
-using namespace std;
 
 typedef enum
 {
@@ -54,7 +51,7 @@ typedef unsigned long dword_t;
 class CMidiTrack
 {
 public:
-    CMidiTrack(fstream& file, int no);
+    CMidiTrack(std::fstream& file, int no);
 
     ~CMidiTrack()
     {
@@ -135,7 +132,7 @@ private:
     void decodeMidiEvent();
     dword_t readVarLen();
 
-    string readTextEvent();
+    std::string readTextEvent();
     dword_t readDataEvent(int expectedLength);
     void readMetaEvent(byte_t type);
     void ignoreSysexEvent(byte_t data);
@@ -148,18 +145,18 @@ private:
 
     void createNoteEventPtr(int channel)
     {
-        if (m_noteOnEventPtr[channel] == 0)
+        if (m_noteOnEventPtr[channel] == nullptr)
         {
             m_noteOnEventPtr[channel] = new CMidiEvent*[MAX_MIDI_NOTES];
             for (int pitch = 0; pitch < MAX_MIDI_NOTES; pitch++)
-                m_noteOnEventPtr[channel][pitch] = 0;
+                m_noteOnEventPtr[channel][pitch] = nullptr;
         }
     }
 
-    fstream& m_file;
+    std::fstream& m_file;
     int m_trackNumber;
 
-    streampos m_filePos;
+    std::streampos m_filePos;
     dword_t m_trackLength;
     dword_t m_trackLengthCounter;
     CQueue<CMidiEvent>* m_trackEventQueue;
@@ -171,6 +168,3 @@ private:
     static int m_logLevel;
     CMidiEvent** m_noteOnEventPtr[MAX_MIDI_CHANNELS];
 };
-
-#endif // __MIDITRACK_H__
-

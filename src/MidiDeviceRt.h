@@ -24,8 +24,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __MIDI_DEVICE_RT_H__
-#define __MIDI_DEVICE_RT_H__
+#pragma once
 
 #include "MidiDeviceBase.h"
 #include "rtmidi/RtMidi.h"
@@ -76,5 +75,3 @@ private:
 
     bool m_validConnection;
 };
-
-#endif //__MIDI_DEVICE_RT_H__

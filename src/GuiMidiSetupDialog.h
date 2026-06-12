@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __GUIMIDISETUPDIALOG_H__
-#define __GUIMIDISETUPDIALOG_H__
+#pragma once
 
 #include <QtWidgets>
 
@@ -64,5 +63,3 @@ private:
     int m_latencyFix;
     bool m_latencyChanged;
 };
-
-#endif //__GUIMIDISETUPDIALOG_H__

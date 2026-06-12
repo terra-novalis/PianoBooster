@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __BAR_H__
-#define __BAR_H__
+#pragma once
 
 #include "MidiFile.h"
 
@@ -139,6 +138,3 @@ private:
     bool m_enablePlayFromBar;
 
 };
-
-#endif  // __BAR_H__
-

@@ -26,8 +26,7 @@
 */
 /*********************************************************************************/
 
-#ifndef __SCROLL_H__
-#define __SCROLL_H__
+#pragma once
 
 #include "Draw.h"
 #include "Song.h"
@@ -114,5 +113,3 @@ private:
     float m_noteSpacingFactor;
     float m_ppqnFactor; // if PulsesPerQuarterNote is 96 then the factor is 1.0
 };
-
-#endif //__SCROLL_H__
