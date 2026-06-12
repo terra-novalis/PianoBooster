@@ -32,7 +32,7 @@
 #include "Cfg.h"
 #include "StavePosition.h"
 
-typedef enum
+enum musicalSymbol_t
 {
     PB_SYMBOL_none,
     PB_SYMBOL_drum,
@@ -55,14 +55,13 @@ typedef enum
     PB_SYMBOL_minim,                // Minim / Half note
     PB_SYMBOL_semibreve,            // Semibreve / Whole note
     PB_SYMBOL_breve,                // Breve / Double whole note
+};
 
-} musicalSymbol_t;
-
-typedef enum {
+enum accidentalModifer_t {
     PB_ACCIDENTAL_MODIFER_noChange,
     PB_ACCIDENTAL_MODIFER_suppress,
     PB_ACCIDENTAL_MODIFER_force // force a natural/accidental to be played
-} accidentalModifer_t;
+};
 
 #define BEAT_MARKER_OFFSET  20 // used to ensure that beat markers are drawn under the note by drawing them early
 

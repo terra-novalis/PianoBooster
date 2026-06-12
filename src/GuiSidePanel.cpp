@@ -52,7 +52,7 @@ void GuiSidePanel::init(CSong* songObj, CTrackList* trackList, GuiTopBar* topBar
     m_trackList->init(songObj, m_settings);
 
     // set skill from config
-    playMode_t skill = m_settings->value("SidePanel/skill",PB_PLAY_MODE_followYou).toInt();
+    playMode_t skill = static_cast<playMode_t>(m_settings->value("SidePanel/skill",PB_PLAY_MODE_followYou).toInt());
     switch (skill) {
         case PB_PLAY_MODE_listen:
             listenRadio->setChecked(true);

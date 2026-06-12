@@ -39,10 +39,6 @@
 #define BENCHMARK_RESULTS()
 #endif
 
-#define LOG_LEVEL_NONE  0
-#define LOG_LEVEL_INFO  1
-#define LOG_LEVEL_WARN  2
-#define LOG_LEVEL_DEBUG 3
 
 class CColor
 {
@@ -132,6 +128,11 @@ public:
 
     static int defaultWrongPatch() {return 7;} // Starts at 1
     static int defaultRightPatch() {return 1;} // Starts at 1
+
+    static constexpr int LOG_LEVEL_NONE  = 0;
+    static constexpr int LOG_LEVEL_INFO  = 1;
+    static constexpr int LOG_LEVEL_WARN  = 2;
+    static constexpr int LOG_LEVEL_DEBUG = 3;
 
     static int logLevel;
     static bool experimentalTempo;

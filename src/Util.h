@@ -29,6 +29,7 @@
 #pragma once
 
 #include <cassert>
+#include <cstdint>
 #include <string>
 #include <limits>
 
@@ -45,7 +46,7 @@
 #define MAX_MIDI_NOTES          128
 
 #define MAX_MIDI_TRACKS         32      // This will allow us to map midi track on to midi channels
-typedef unsigned char byte_t;
+using byte_t = uint8_t;
 
 template <typename As, typename T, std::size_t N>
 [[nodiscard]] constexpr As arraySizeAs(const T (&)[N]) noexcept
@@ -62,13 +63,13 @@ template <typename T, std::size_t N>
 
 #define ppDEBUG(args)     ppLogDebug args
 
-typedef enum
+enum logLevel_t
 {
     PB_LOG_error,
     PB_LOG_warn,
     PB_LOG_info,
     PB_LOG_verbose,
-} logLevel_t;
+};
 
 void fatal(const char *msg, ...);
 void ppLogTrace(const char *msg, ...);

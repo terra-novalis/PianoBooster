@@ -116,7 +116,7 @@ void ppLogInfo(const char *msg, ...)
     va_list ap;
 
     //fixme should call ppLog
-    if (Cfg::logLevel  <  LOG_LEVEL_INFO)
+    if (Cfg::logLevel  <  Cfg::LOG_LEVEL_INFO)
         return;
 
     openLogFile();
@@ -133,7 +133,7 @@ void ppLogWarn(const char *msg, ...)
 {
     va_list ap;
 
-    if (Cfg::logLevel  <  LOG_LEVEL_WARN)
+    if (Cfg::logLevel  <  Cfg::LOG_LEVEL_WARN)
         return;
 
     openLogFile();
@@ -168,7 +168,7 @@ void ppLogDebug( const char *msg, ...)
 {
     va_list ap;
 
-    if (Cfg::logLevel  <  LOG_LEVEL_DEBUG)
+    if (Cfg::logLevel  <  Cfg::LOG_LEVEL_DEBUG)
         return;
 
     openLogFile();

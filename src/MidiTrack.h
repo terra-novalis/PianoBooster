@@ -33,7 +33,7 @@
 #include "Queue.h"
 #include "MidiEvent.h"
 
-typedef enum
+enum midiErrors_t
 {
     SMF_NO_ERROR,
     SMF_CANNOT_OPEN_FILE,
@@ -41,11 +41,11 @@ typedef enum
     SMF_UNKNOW_EVENT,
     SMF_ERROR_TOO_MANY_TRACK,
     SMF_END_OF_FILE
-} midiErrors_t;
+};
 
-typedef unsigned char byte_t;
-typedef unsigned short word_t;
-typedef unsigned long dword_t;
+// byte_t is defined in Util.h (via MidiEvent.h)
+using word_t  = uint16_t;
+using dword_t = uint32_t;
 
 // Reads data from a standard MIDI file
 class CMidiTrack
