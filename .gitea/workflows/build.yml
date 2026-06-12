@@ -16,10 +16,10 @@ jobs:
         run: pacman -Syu --noconfirm git cmake qt6-base qt6-tools ftgl rtmidi fluidsynth soundfont-fluid catch2
       - name: Checkout
         run: |
-          git clone --depth=1 \
-            "https://x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git" \
-            .
-          git checkout "${GITHUB_SHA}"
+          git init .
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 origin "${GITHUB_SHA}"
+          git checkout FETCH_HEAD
       - name: Build
         run: cmake -B build -S . -DQT_PACKAGE_NAME=Qt6 && cmake --build build -j$(nproc)
       - name: Test
