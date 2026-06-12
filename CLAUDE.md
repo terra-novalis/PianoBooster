@@ -18,7 +18,7 @@ Tests (Catch2, in `tests/`; built by default):
 ctest --test-dir build --output-on-failure
 ```
 
-Arch deps: `cmake qt6-base qt6-tools ftgl rtmidi fluidsynth fluid-soundfont-gm catch2`. Debian deps: see BUILD.md (Catch2 is fetched via FetchContent if no system v3).
+Arch deps: `cmake qt6-base qt6-tools ftgl rtmidi fluidsynth soundfont-fluid catch2`. Debian deps: see BUILD.md (Catch2 is fetched via FetchContent if no system v3).
 
 CMake options: `WITH_INTERNAL_FLUIDSYNTH` (ON), `USE_FTGL` (ON), `USE_BUNDLED_RTMIDI` (OFF on Linux), `BUILD_TESTS` (ON), `ENABLE_WARNINGS` (OFF), `TREAT_WARNINGS_AS_ERRORS` (OFF).
 
